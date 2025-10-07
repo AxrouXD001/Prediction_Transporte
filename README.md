@@ -1,6 +1,14 @@
-# Predicción de Indicadores de Transporte en Perú
+# 🚢 Predicción de Indicadores de Transporte en Perú
+
+[![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)](https://python.org)
+[![Laravel](https://img.shields.io/badge/Laravel-10.x-red.svg)](https://laravel.com)
+[![React](https://img.shields.io/badge/React-19.x-blue.svg)](https://reactjs.org)
+[![Flask](https://img.shields.io/badge/Flask-3.1+-green.svg)](https://flask.palletsprojects.com)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 Este proyecto implementa un sistema completo de Machine Learning para la predicción de indicadores de transporte portuario en Iquitos, Perú, utilizando un modelo RandomForestRegressor entrenado con datos históricos.
+
+> 📖 **Guía de GitHub**: Ver [GITHUB_SETUP.md](GITHUB_SETUP.md) para subir el proyecto a GitHub
 
 ## 🚀 Características
 
@@ -20,15 +28,52 @@ Este proyecto implementa un sistema completo de Machine Learning para la predicc
 
 ## 🛠️ Instalación
 
-### 1. Clonar el repositorio
+### 🚀 Inicio Rápido
 
+#### En Arch Linux:
+```bash
+git clone https://github.com/TU_USUARIO/prediccion-transporte-peru.git
+cd prediccion-transporte-peru
+chmod +x start.sh
+./start.sh
+```
+
+#### En Windows:
+```cmd
+git clone https://github.com/TU_USUARIO/prediccion-transporte-peru.git
+cd prediccion-transporte-peru
+start.bat
+```
+
+> 🔗 **Reemplaza `TU_USUARIO`** con tu nombre de usuario de GitHub
+
+**¡Eso es todo!** Los scripts se encargan de instalar todas las dependencias y iniciar los servidores automáticamente.
+
+### 📋 Requisitos Previos
+
+#### Arch Linux:
+```bash
+sudo pacman -S python python-pip nodejs npm php composer git
+```
+
+#### Windows:
+- **Python 3.8+**: [python.org](https://python.org) (marcar "Add to PATH")
+- **Node.js 16+**: [nodejs.org](https://nodejs.org)
+- **PHP 8.1+**: [php.net](https://php.net) (agregar al PATH)
+- **Composer**: [getcomposer.org](https://getcomposer.org)
+- **Git**: [git-scm.com](https://git-scm.com)
+
+> 📖 **Guía detallada**: Ver [INSTALACION.md](INSTALACION.md) para instrucciones paso a paso
+
+### 🔧 Instalación Manual (Opcional)
+
+#### 1. Clonar el repositorio
 ```bash
 git clone <repository-url>
 cd Prediction_Transporte
 ```
 
-### 2. Configurar el Backend (Flask)
-
+#### 2. Configurar el Backend (Flask)
 ```bash
 # Crear entorno virtual
 python3 -m venv venv
@@ -42,8 +87,7 @@ venv\Scripts\activate     # En Windows
 pip install -r requirements.txt
 ```
 
-### 3. Configurar el Frontend (Laravel + React)
-
+#### 3. Configurar el Frontend (Laravel + React)
 ```bash
 # Instalar dependencias de PHP
 composer install
@@ -61,11 +105,32 @@ npm run build
 
 ## 🚀 Uso
 
-### Iniciar el Backend Flask
+### 🎯 Inicio Automático (Recomendado)
+
+#### Arch Linux:
+```bash
+./start.sh
+```
+
+#### Windows:
+```cmd
+start.bat
+```
+
+Los scripts iniciarán automáticamente:
+- ✅ Backend Flask en `http://localhost:5000`
+- ✅ Frontend Laravel en `http://localhost:8000`
+- ✅ Predicción de Transporte en `http://localhost:8000/transporte-prediction`
+
+### 🔧 Inicio Manual
+
+#### Iniciar el Backend Flask
 
 ```bash
 # Activar entorno virtual
-source venv/bin/activate
+source venv/bin/activate  # Linux/Mac
+# o
+venv\Scripts\activate     # Windows
 
 # Iniciar servidor Flask
 python app.py
@@ -73,7 +138,7 @@ python app.py
 
 El servidor Flask estará disponible en `http://localhost:5000`
 
-### Iniciar el Frontend Laravel
+#### Iniciar el Frontend Laravel
 
 ```bash
 # Iniciar servidor Laravel
@@ -175,22 +240,46 @@ Realizar predicción
 ## 📁 Estructura del Proyecto
 
 ```
-Prediction_Transporte/
-├── app.py                          # Backend Flask
-├── requirements.txt                # Dependencias Python
-├── database/
-│   └── modelo_transporte.joblib   # Modelo entrenado
-├── resources/js/
+prediccion-transporte-peru/
+├── 📄 README.md                    # Documentación principal
+├── 📄 INSTALACION.md               # Guía detallada de instalación
+├── 📄 GITHUB_SETUP.md              # Guía para subir a GitHub
+├── 📄 .gitignore                   # Archivos a ignorar
+├── 🐍 app.py                       # Backend Flask
+├── 📦 requirements.txt             # Dependencias Python
+├── 🚀 start.sh                     # Script de inicio Linux/Mac
+├── 🚀 start.bat                    # Script de inicio Windows
+├── 📁 database/
+│   └── 🤖 modelo_transporte.joblib # Modelo ML entrenado
+├── 📁 resources/js/                # Frontend React
 │   ├── components/
 │   │   └── transporte-prediction.tsx
 │   ├── pages/
 │   │   └── transporte-prediction.tsx
 │   └── routes/
 │       └── index.ts
-├── routes/
+├── 📁 routes/
 │   └── web.php                    # Rutas Laravel
-└── README.md
+└── 📁 [otros archivos del proyecto]
 ```
+
+## 🚀 Scripts de Inicio
+
+### Arch Linux (`start.sh`)
+- ✅ Verifica e instala dependencias automáticamente
+- ✅ Crea entorno virtual de Python
+- ✅ Instala dependencias del backend y frontend
+- ✅ Compila assets de React
+- ✅ Inicia ambos servidores en paralelo
+- ✅ Maneja señales de interrupción (Ctrl+C)
+
+### Windows (`start.bat`)
+- ✅ Verifica que todas las dependencias estén instaladas
+- ✅ Crea entorno virtual de Python
+- ✅ Instala dependencias del backend y frontend
+- ✅ Compila assets de React
+- ✅ Inicia servidores en ventanas separadas
+- ✅ Proporciona URLs y endpoints disponibles
 
 ## 🔧 Desarrollo
 
